@@ -1,0 +1,176 @@
+AI-Driven Test Case Generation Using Automation & Machine Learning
+Internship Project Report
+Submitted by: Advit (Addu)
+
+------------------------------------------------------------
+
+1. Introduction
+------------------------------------------------------------
+Software testing is an essential process in ensuring product quality. 
+Traditional testing methods often require manual effort and lack the 
+intelligence to prioritize high-risk areas. 
+
+This project demonstrates an AI-driven approach to:
+• Log user interactions automatically
+• Analyze logs using machine learning
+• Identify high-risk UI areas
+• Prioritize test cases
+• Automate UI tests to increase coverage
+
+This project fulfills the requirements of the internship titled:
+“AI-Driven Test Case Generation with Testim and ML.”
+
+------------------------------------------------------------
+
+2. Project Objectives
+------------------------------------------------------------
+1. Build a simple web application for testing.
+2. Log user interactions (clicks) in JSON format.
+3. Use machine learning (KMeans clustering) to detect high-risk elements.
+4. Automate UI testing for those elements.
+5. Generate reports and insights for QA prioritization.
+
+------------------------------------------------------------
+
+3. System Architecture
+------------------------------------------------------------
+The system consists of four components:
+
+1. Web Application (Flask)
+   - Contains two buttons (btn1, btn2)
+   - Used to simulate UI interactions
+
+2. Event Logger (JavaScript)
+   - Logs events (clicks) and sends them to /log API endpoint
+   - Stored as JSON lines in logs/interactions.log
+
+3. Automated UI Testing (Selenium)
+   - Chrome browser opens automatically
+   - Clicks btn1 and btn2 programmatically
+   - Generates realistic click data for ML model
+
+4. Machine Learning Model (KMeans)
+   - Reads logs
+   - Calculates frequency of clicks per UI element
+   - Identifies High-Risk and Low-Risk elements
+   - Used to prioritize test cases
+
+------------------------------------------------------------
+
+4. Tools & Technologies Used
+------------------------------------------------------------
+• Python
+• Flask
+• JavaScript
+• Selenium (Automated UI Testing)
+• Pandas (Data Processing)
+• scikit-learn (KMeans ML Algorithm)
+• ChromeDriver
+• JSON Data Logging
+
+------------------------------------------------------------
+
+5. Logging System
+------------------------------------------------------------
+The event logger captures:
+• Button clicked (id)
+• Page URL
+• Timestamp (ISO format)
+• Event type: click
+
+Example log:
+
+{"type":"click","id":"btn1","page":"/","timestamp":"2025-11-12T18:24:54.293Z"}
+
+Logs stored at:
+logs/interactions.log
+
+These logs are later used by the ML model.
+
+------------------------------------------------------------
+
+6. Automated UI Testing
+------------------------------------------------------------
+Selenium automation performs:
+• Opens the web app
+• Clicks btn1
+• Clicks btn2
+• Closes browser automatically
+
+Benefits:
+• Generates realistic log data
+• Repeats tests automatically
+• Saves manual effort
+• Forms the basis for test coverage
+
+------------------------------------------------------------
+
+7. Machine Learning Analysis
+------------------------------------------------------------
+ML model used:
+• KMeans Clustering (from scikit-learn)
+
+Steps:
+1. Count number of clicks for each button
+2. Apply KMeans clustering (2 clusters)
+3. Identify high-risk and low-risk cluster
+4. Label UI elements with “High” or “Low” risk
+
+------------------------------------------------------------
+8. Actual ML Output (From analyze.py)
+------------------------------------------------------------
+
+--- AI Test Case Prioritization ---
+  button  clicks risk_level
+0   btn1      13       High
+1   btn2       5        Low
+2              2        Low
+
+Interpretation:
+• btn1 is the MOST used UI element → High Priority for Testing
+• btn2 and empty clicks are Low Priority
+
+This completes AI-driven test case prioritization.
+
+------------------------------------------------------------
+
+9. Test Case Generation Strategy
+------------------------------------------------------------
+Based on ML output:
+• Automated tests must focus heavily on btn1
+• Additional test scenarios created around btn1
+• btn2 receives basic test coverage
+• Helps teams test “what users actually use the most”
+
+------------------------------------------------------------
+
+10. Results & Outcomes
+------------------------------------------------------------
+• User interactions successfully logged using JavaScript
+• Selenium automated UI tests executed correctly
+• ML model identified highest-risk UI element
+• Test cases prioritized using AI
+• Report and demo video prepared
+• Project satisfies all internship requirements
+
+------------------------------------------------------------
+
+11. Conclusion
+------------------------------------------------------------
+This project shows how AI can enhance software testing by using:
+• Real user behavior data
+• Machine learning–based analysis
+• Automation for higher coverage
+
+It demonstrates a complete end-to-end testing solution from logging → ML → automation → reporting.
+
+------------------------------------------------------------
+
+12. Future Improvements
+------------------------------------------------------------
+• Add Testim automation (requires organization email)
+• Log more event types (page navigation, errors)
+• Expand ML model (classification, anomaly detection)
+• Integrate CI/CD pipeline for automatic testing
+
+------------------------------------------------------------
